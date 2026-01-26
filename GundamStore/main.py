@@ -2,6 +2,7 @@ import sys
 import os
 import random
 import pyfiglet
+from models.Products import ProductRepository
 from rich.console import Console
 console = Console()
 
@@ -22,10 +23,10 @@ def main():
 
     ascii_art = pyfiglet.figlet_format(text, font="standard")
     console.print(ascii_art)
-    # conn = create_connection()
+    conn = create_connection()
     # curr = conn.cursor()
-    with create_connection() as conn:
-        pass
+    product_repo = ProductRepository(conn)
+    # product_repo.get_all_products()
 
     # curr.execute("select * from products limit 5 offset 20;")
     # products = curr.fetchall()

@@ -63,7 +63,7 @@ def inventory_page():
     max_width = max([len(k) for k in options])
     print(ascii_text)
     print('Welcome to the inventory page')
-
+    navigation_buttons()
 
 def navigation_buttons(page='default'):
     print('')
