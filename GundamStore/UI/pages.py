@@ -62,10 +62,18 @@ def inventory_page():
     ascii_text = pyfiglet.figlet_format(text, font='standard')
     max_width = max([len(k) for k in options])
     print(ascii_text)
+    print('Welcome to the inventory page')
+
 
 def navigation_buttons(page='default'):
     print('')
+    print('❌ Exit [E]')
     nextPage = input('Enter key to navigate to a page: ')
     if nextPage == "":
         print('hi')
         display_menu()
+    elif nextPage.casefold() == 'i'.casefold():
+        inventory_page()
+    elif nextPage.casefold() == 'e'.casefold():
+        print('Exiting...')
+        sys.exit()

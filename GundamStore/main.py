@@ -22,14 +22,17 @@ def main():
 
     ascii_art = pyfiglet.figlet_format(text, font="standard")
     console.print(ascii_art)
-    conn = create_connection()
-    curr = conn.cursor()
+    # conn = create_connection()
+    # curr = conn.cursor()
+    with create_connection() as conn:
+        pass
+
     # curr.execute("select * from products limit 5 offset 20;")
     # products = curr.fetchall()
     # print(products)
-    if conn:
-        curr.close()
-        conn.close()
+    # if conn:
+    #     curr.close()
+    #     conn.close()
 
     display_menu()
 
