@@ -14,7 +14,7 @@ print('sdd')
 print(sys.executable)
 
 from GundamStore.gundam_inventory import Product, Inventory
-from UI.pages import display_page
+from UI.pages import display_menu
 from db.dbconnect import create_connection
 
 def main():
@@ -24,14 +24,14 @@ def main():
     console.print(ascii_art)
     conn = create_connection()
     curr = conn.cursor()
-    curr.execute("select * from products limit 5 offset 20;")
-    products = curr.fetchall()
-    print(products)
+    # curr.execute("select * from products limit 5 offset 20;")
+    # products = curr.fetchall()
+    # print(products)
     if conn:
         curr.close()
         conn.close()
 
-    display_page('Main Menu')
+    display_menu()
 
 
 if __name__ == '__main__':

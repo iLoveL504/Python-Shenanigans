@@ -1,4 +1,5 @@
 import sys
+import pyfiglet
 
 from rich.console import Console
 
@@ -10,32 +11,61 @@ console = Console()
 options = {
     'Main Menu' :{
         'Key': 'M',
-        'color': 'white'
+        'color': 'white',
+        'icon': '💻'
     }, 
     'Stats' : {
         'Key': 'S',
-        'color': 'red'
+        'color': 'cyan',
+        'icon': '📊'
     }, 
     'Inventory': {
         'Key': 'I',
-        'color': 'yellow'
+        'color': 'yellow',
+        'icon': '🗃️ '
+    }, 
+    'Customers': {
+        'Key': 'C',
+        'color': 'violet',
+        'icon': '👱'
+    }, 
+    'Transactions': {
+        'Key': 'T',
+        'color': 'red',
+        'icon': '💹'
     }, 
     'Setting': {
         'Key': 'S',
-        'color': 'blue'
+        'color': 'blue',
+        'icon': '🔧' 
     }, 
     'Start Simulation': {
         'Key': 'X',
-        'color': 'green'
+        'color': 'green',
+        'icon': '▶️ '
     }}
 
-def display_page(page='Main Menu'):
+def display_menu():
     # Menu styles
     # console.print('=' * 4 + ' HOBBY STORE SIMULATION ' + '=' * 4, style='magenta')
-
-
+    text = 'Main Menu'
+    ascii_text = pyfiglet.figlet_format(text, font='standard')
     max_width = max([len(k) for k in options])
-
+    print(ascii_text)
     for key, item in options.items():
-        console.print(f'{key:<{max_width}} - {item['Key']}', style=item['color'])
+        console.print(f'{item['icon']}  {key:<{max_width}} - {item['Key']}', style=item['color'])
 
+    navigation_buttons('menu')
+
+def inventory_page():
+    text = 'Inventory'
+    ascii_text = pyfiglet.figlet_format(text, font='standard')
+    max_width = max([len(k) for k in options])
+    print(ascii_text)
+
+def navigation_buttons(page='default'):
+    print('')
+    nextPage = input('Enter key to navigate to a page: ')
+    if nextPage == "":
+        print('hi')
+        display_menu()
