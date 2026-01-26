@@ -15,11 +15,22 @@ print(sys.executable)
 
 from GundamStore.gundam_inventory import Product, Inventory
 from UI.pages import display_page
+from db.dbconnect import create_connection
+
 def main():
     text = 'Hobby store simulator'
 
     ascii_art = pyfiglet.figlet_format(text, font="standard")
     console.print(ascii_art)
+    conn = create_connection()
+    curr = conn.cursor()
+    curr.execute("select * from products limit 5 offset 20;")
+    products = curr.fetchall()
+    print(products)
+    if conn:
+        curr.close()
+        conn.close()
+
     display_page('Main Menu')
 
 
