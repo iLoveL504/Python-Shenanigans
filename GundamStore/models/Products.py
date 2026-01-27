@@ -30,4 +30,14 @@ class ProductRepository:
                 
             print(products)
 
+    def product_pagination(self, page=0):
+        with self.conn.cursor() as curr:
+            curr.execute("select * from products limit 10 offset (%s)", (page*10,))
+            products = []
+            for row in curr.fetchall():
+                product = Product.from_db_row(row)
+                products.append(product)
+
+            return products
+
     

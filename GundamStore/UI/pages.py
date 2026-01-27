@@ -1,49 +1,16 @@
 import sys
 import pyfiglet
-
+from GundamStore.UI.options import options
 from rich.console import Console
-
+from rich.table import Table
+from models.Products import ProductRepository
 from pathlib import Path
+from db.dbconnect import create_connection
 PROJECT_ROOT = Path(__file__).parent.parent
 
 console = Console()
 
-options = {
-    'Main Menu' :{
-        'Key': 'M',
-        'color': 'white',
-        'icon': '💻'
-    }, 
-    'Stats' : {
-        'Key': 'S',
-        'color': 'cyan',
-        'icon': '📊'
-    }, 
-    'Inventory': {
-        'Key': 'I',
-        'color': 'yellow',
-        'icon': '🗃️ '
-    }, 
-    'Customers': {
-        'Key': 'C',
-        'color': 'violet',
-        'icon': '👱'
-    }, 
-    'Transactions': {
-        'Key': 'T',
-        'color': 'red',
-        'icon': '💹'
-    }, 
-    'Setting': {
-        'Key': 'S',
-        'color': 'blue',
-        'icon': '🔧' 
-    }, 
-    'Start Simulation': {
-        'Key': 'X',
-        'color': 'green',
-        'icon': '▶️ '
-    }}
+
 
 def display_menu():
     # Menu styles
@@ -61,9 +28,22 @@ def inventory_page():
     text = 'Inventory'
     ascii_text = pyfiglet.figlet_format(text, font='standard')
     max_width = max([len(k) for k in options])
+    conn = ProductRepository(create_connection())
+    products = conn.product_pagination()
+
     print(ascii_text)
+    print(list)
     print('Welcome to the inventory page')
+    table = Table(title="Product Inventory", border_style="blue", header_style="bold cyan")
+    table.add_column("Product Name", justify="right", style="cyan", no_wrap=True)
+    table.add_column("Quantity", justify="right", style="cyan", no_wrap=True)
+    table.add_column("Price", justify="right", style="cyan", no_wrap=True)
+
+    for product in list(products):
+        table.add_row(str(product.product), str(product.quantity), str(product.price))
+    console.print(table)
     navigation_buttons()
+
 
 def navigation_buttons(page='default'):
     print('')
