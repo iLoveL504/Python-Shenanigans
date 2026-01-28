@@ -10,7 +10,7 @@ from pynput import keyboard
 PROJECT_ROOT = Path(__file__).parent.parent
 
 console = Console()
-# Global variable to track current page
+
 current_page = 0
 listener = None
 
@@ -19,23 +19,18 @@ def on_press(key):
     
     try:
         if key == keyboard.Key.right:
-            # Next page
-            listener.stop()  # Stop current listener
+            listener.stop()  
             inventory_page(current_page + 1)
         elif key == keyboard.Key.left and current_page > 0:
-            # Previous page
             listener.stop()
             inventory_page(current_page - 1)
         elif key.char.lower() == 'e':
-            # Exit navigation mode
             listener.stop()
             display_menu()
         elif key.char.lower() == 'q':
-            # Quit program
             listener.stop()
             sys.exit()
     except AttributeError:
-        # Special keys don't have .char attribute
         pass
 
 def inventory_page(page=0):
@@ -45,15 +40,12 @@ def inventory_page(page=0):
     conn = ProductRepository(create_connection())
     products = conn.product_pagination(page)
     
-    # Clear screen for better UX (optional)
     console.clear()
     
-    # Display header
     text = 'Inventory'
     ascii_text = pyfiglet.figlet_format(text, font='standard')
     print(ascii_text)
     
-    # Create table
     table = Table(title="Product Inventory", border_style="blue", header_style="bold cyan")
     table.add_column("Product Name", justify="right", style="cyan", no_wrap=True)
     table.add_column("Quantity", justify="right", style="cyan", no_wrap=True)
